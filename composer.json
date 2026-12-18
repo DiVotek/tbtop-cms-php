@@ -7,10 +7,10 @@
         "cms",
         "json-render"
     ],
-    "homepage": "https://github.com/DiVotek/tbtop-cms",
+    "homepage": "https://github.com/DiVotek/tbtop-cms-php",
     "support": {
-        "issues": "https://github.com/DiVotek/tbtop-cms/issues",
-        "source": "https://github.com/DiVotek/tbtop-cms"
+        "issues": "https://github.com/DiVotek/tbtop-cms-php/issues",
+        "source": "https://github.com/DiVotek/tbtop-cms-php"
     },
     "license": "MIT",
     "authors": [

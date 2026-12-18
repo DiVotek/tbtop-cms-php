@@ -11,16 +11,10 @@ forms, notifications, SEO.
 > `tbtop/admin`'s; each release names the admin version it needs. The Node
 > package is alpha: its API may still break between minors.
 
-> **Go.** The same cms for [Laravel for Go](https://go.laravel.com) lives in
-> [`go/`](go): module `github.com/DiVotek/tbtop-cms/go`, released as tags
-> `go/vX.Y.Z` with its own numbering and its own
-> [CHANGELOG](go/CHANGELOG.md); the site's React parts ship as npm
-> `@tbtop/cms-client` at the same version. Start with
-> [`go/README.md`](go/README.md) and [`FAQ.md`](FAQ.md):
->
-> ```bash
-> go get github.com/DiVotek/tbtop-cms/go@latest
-> ```
+> **Go.** New cms features go to the Go cms for
+> [Laravel for Go](https://go.laravel.com) in
+> [DiVotek/tbtop-cms](https://github.com/DiVotek/tbtop-cms). This PHP package
+> is kept for projects already on it: fixes, no new features.
 
 ## Requirements
 

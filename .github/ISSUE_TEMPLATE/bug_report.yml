@@ -7,7 +7,7 @@ body:
       value: |
         Thanks for taking the time to report a bug. Please do not use this
         form for security vulnerabilities — see
-        [SECURITY.md](https://github.com/DiVotek/tbtop-cms/blob/main/SECURITY.md)
+        [SECURITY.md](https://github.com/DiVotek/tbtop-cms-php/blob/main/SECURITY.md)
         instead.
 
   - type: textarea

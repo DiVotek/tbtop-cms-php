@@ -4,14 +4,14 @@
 	"description": "Code-first site CMS for Bun, Node and Cloudflare Workers: pages, blocks and SEO over Kysely, edited in @tbtop/admin.",
 	"license": "MIT",
 	"author": "DiVotek <support@divotek.com>",
-	"homepage": "https://github.com/DiVotek/tbtop-cms/tree/main/packages/node#readme",
+	"homepage": "https://github.com/DiVotek/tbtop-cms-php/tree/main/packages/node#readme",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/DiVotek/tbtop-cms.git",
+		"url": "git+https://github.com/DiVotek/tbtop-cms-php.git",
 		"directory": "packages/node"
 	},
 	"bugs": {
-		"url": "https://github.com/DiVotek/tbtop-cms/issues"
+		"url": "https://github.com/DiVotek/tbtop-cms-php/issues"
 	},
 	"keywords": [
 		"cms",

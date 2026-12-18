@@ -9,10 +9,9 @@
         "skipLibCheck": true,
         "resolveJsonModule": true,
         "paths": {
-            "@cms/*": ["./resources/js/cms/*"],
-            "@tbtop/cms-client": ["./resources/js/cms/index.ts"]
+            "@cms/*": ["./resources/js/cms/*"]
         },
         "types": ["vite/client", "bun"]
     },
-    "include": ["workbench/resources/js", "resources/js", "go-demo/resources/js"]
+    "include": ["workbench/resources/js", "resources/js"]
 }

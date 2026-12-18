@@ -12,7 +12,7 @@ backports considered case by case).
 Please report security vulnerabilities through GitHub's private vulnerability
 reporting, not a public issue:
 
-1. Go to the [Security tab](https://github.com/DiVotek/tbtop-cms/security) of
+1. Go to the [Security tab](https://github.com/DiVotek/tbtop-cms-php/security) of
    this repository.
 2. Click **"Report a vulnerability"** and fill in the advisory form.
 

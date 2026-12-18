@@ -6,8 +6,10 @@ archived `divotek/kit` is a reference only.
 Composer: `tbtop/cms` · Namespace: `Tbtop\Cms`
 PHP ^8.4 · Laravel 12 / 13 · No Filament.
 
-The same repo holds the Go cms (`go/`, module `github.com/DiVotek/tbtop-cms/go`)
-and its demo host (`go-demo/`): see «Go module» below. Both ship from `main`.
+Maintenance only: fixes for projects on the PHP cms. New cms features go to
+the Go cms in [DiVotek/tbtop-cms](https://github.com/DiVotek/tbtop-cms)
+(module `github.com/DiVotek/tbtop-cms/go`), which replays this package's
+golden fixtures (`tests/Golden/fixtures`) as its spec.
 
 ## Stack
 
@@ -24,9 +26,7 @@ and its demo host (`go-demo/`): see «Go module» below. Both ship from `main`.
   `.github/workflows` changes or on a manual run (`workflow_dispatch`);
   a docs-only change runs none, and a draft PR runs only `Workflow lint`.
   `Test (MySQL)` (`composer test:mysql`) runs only on pushes to and PRs into
-  `main`. `Go` (`go/bin/check`) runs when `go/`, `go-demo/`,
-  `packages/cms-client`, `resources/js/cms`, `resources/lang` or the bun
-  files change. `Workflow lint` (actionlint)
+  `main`. `Workflow lint` (actionlint)
   runs on workflow changes. `CI ok` sums them up and is the one required check:
   a skipped job counts as passed. A new job goes into its `needs`, and
   `bin/verify` mirrors the path filter: change both together
@@ -109,59 +109,12 @@ config/     # tbtop-cms.php published config
 tests/      # Pest tests (boundary by default)
 workbench/  # Testbench host app for manual review
 docs/host/ai/  # Host-builder guide for agents; docs/ stays for package-internal notes
-go/         # Go module github.com/DiVotek/tbtop-cms/go (see «Go module»)
-go-demo/    # Go demo host, feature tests, golden replay
-packages/cms-client/  # npm @tbtop/cms-client, the Go site's React parts
+packages/node/  # npm @tbtop/cms, the paused Bun/Node twin (same version line)
 ```
 
 A new migration needs a `YYYY_MM_DD_NNNNNN_` filename in `database/migrations/`
 and a `->hasMigration()` line in `CmsServiceProvider`: the migrator runs files
 in filename order, and only listed files are loaded.
-
-## Go module
-
-The Go cms on Laravel for Go (`go.laravel.com`) and the Go admin
-`github.com/DiVotek/tbtop/packages/go`. Start with `go/README.md` (long-form
-host guide) and `FAQ.md`; the API reference is `go doc
-github.com/DiVotek/tbtop-cms/go/cms`. The PHP package is its spec:
-`go-demo/tests` replays the golden fixtures of `tests/Golden/fixtures`, so a
-Go change must not change what PHP answered (don't edit the fixtures to make a
-Go test pass). New cms features go to Go only unless asked otherwise.
-
-```bash
-go/bin/check                 # the Go gate, as CI runs it: gofmt, mod tidy, vet, race tests, demo tests, admin bundle, cms-client build
-go/bin/check --no-bundle     # skip the admin bundle and cms-client builds (both need bun and network)
-(cd go && GOTOOLCHAIN=auto go test ./...)        # unit tests
-(cd go-demo && GOTOOLCHAIN=auto go test ./...)   # golden replay, site and admin tests
-(cd go-demo && CMS_TEST_DATABASE_URL=mysql://127.0.0.1:3306/cms GOTOOLCHAIN=auto go test ./tests/)   # or postgres://
-go/bin/build-admin-client    # after a change in resources/js/cms/admin or a tbtop bump; commit the bundle
-go/bin/sync-lang             # after a change in resources/lang
-go/bin/release v0.2.0        # go/CHANGELOG.md section + cms-client version, one commit; the Release workflow tags go/v0.2.0
-```
-
-Go 1.27.1 or later (`GOTOOLCHAIN=auto`). Without `--no-bundle`,
-`go/bin/check` also needs `bun install` in the repo root first. On MySQL or
-Postgres the test user needs `CREATE DATABASE`. `bin/verify` runs `go/bin/check` when the Go paths change.
-
-- `go/cms` the package, `go/cms/blocks` the stock blocks, `go/activitylog`
-  the audit log, `go/skills` the skills hosts install, `go/bin` the scripts.
-  `resources/js/cms/admin` and `resources/lang` are shared with PHP and feed
-  the Go build.
-- A new Go migration is a `YYYY_MM_DD_NNNNNN_` name appended to
-  `Migrations()` in `go/cms/migrations.go`.
-- Every exported name has a doc comment (`go/cms/doc_coverage_test.go`); a
-  host-facing change updates its doc comment and the part of `go/README.md`
-  that covers it.
-- Strings come from `resources/lang` through `go/bin/sync-lang`; keep en and
-  uk together.
-- Go commit subjects use the `go` scope (`feat(go): …`, `fix(go): …`):
-  `go/bin/release` builds `go/CHANGELOG.md` from the commits touching the Go
-  paths, `bin/release` leaves commits that touch only Go paths out of the
-  PHP `CHANGELOG.md`.
-- Admin chrome, fields and forms are tbtop's Go admin, pinned in `go/go.mod`;
-  `go/bin/release` refuses a DiVotek module pinned to a commit.
-- The `go` branch is an old alias of `main`, kept until it is deleted: work
-  on `main`; a stray push to `go` is merged into `main`.
 
 ## tbtop/admin
 
@@ -205,14 +158,10 @@ footer, which the changelog prints under it.
 
 ## Releases
 
-Two version lines ship from `main`: `vX.Y.Z` for `tbtop/cms` + `@tbtop/cms`
-(version in `packages/node/package.json`, `CHANGELOG.md`, `bin/release`) and
-`go/vX.Y.Z` for the Go module + `@tbtop/cms-client` (version in
-`packages/cms-client/package.json`, `go/CHANGELOG.md`, `go/bin/release vX.Y.Z`).
-Run the scripts for the lines that ship, `bin/verify`, push, then run the
-Release workflow from `main` once: it tags and publishes every line whose tag
-does not exist yet (Packagist and npm for `vX`; the `go/vX` tag, the Go proxy
-and npm `@tbtop/cms-client` for Go) and skips the others.
+`vX.Y.Z` ships `tbtop/cms` (Packagist) + `@tbtop/cms` (npm): version in
+`packages/node/package.json`, `CHANGELOG.md`, `bin/release`. Run
+`bin/release`, `bin/verify`, push, then run the Release workflow from `main`.
+`bin/release` still skips the `go`-scoped commits from before the split.
 
 ## Docs
 

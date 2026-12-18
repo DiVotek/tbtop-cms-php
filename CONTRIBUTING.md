@@ -10,8 +10,8 @@ approach before writing code.
 ## Dev setup
 
 ```bash
-git clone git@github.com:DiVotek/tbtop-cms.git
-cd tbtop-cms
+git clone git@github.com:DiVotek/tbtop-cms-php.git
+cd tbtop-cms-php
 composer install
 ```
 
